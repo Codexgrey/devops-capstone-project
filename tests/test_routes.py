@@ -152,7 +152,11 @@ class TestAccountService(TestCase):
         # update account
         new_acc = response.get_json()
         new_acc["name"] = "Gollum Smaug"
-        res = self.client.put(f"{BASE_URL}/{new_acc['id']}", json=new_acc)
+        res = self.client.put(
+            f"{BASE_URL}/{new_acc['id']}", 
+            json=new_acc, 
+            content_type="application/json"
+        )
         self.assertEqual(res.status_code, status.HTTP_200_OK)
 
         # check update
