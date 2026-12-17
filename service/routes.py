@@ -92,6 +92,7 @@ def update_accounts(id):
     This endpoint will update an Account based on the posted data
     """
     app.logger.info("Request to update an Account with id: %s", id)
+    check_content_type("application/json")
 
     account = Account.find(id)
     if not account:
