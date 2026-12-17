@@ -67,8 +67,19 @@ def create_accounts():
 ######################################################################
 # READ AN ACCOUNT
 ######################################################################
+@app.route("/accounts/<id>", methods=["GET"])
+def read_account(id):
+    """
+    Read a single account
+    This endpoint will return an account based on its id
+    """
+    account = Account.find(id)
+    if not account:
+        abort(status.HTTP_404_NOT_FOUND, f"Account with id '{id}', not found!")
+    
+    app.logger.info("Returning account: %s", account.name)
+    return account.serialize(), status.HTTP_200_OK
 
-# ... place you code here to READ an account ...
 
 
 ######################################################################
