@@ -80,7 +80,7 @@ def list_accounts():
 # READ AN ACCOUNT
 ######################################################################
 
-@app.route("/accounts/<id>", methods=["GET"])
+@app.route("/accounts/<int:id>", methods=["GET"])
 def read_account(id):
     """
     Read a single account
