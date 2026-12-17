@@ -154,7 +154,7 @@ class TestAccountService(TestCase):
         new_acc["name"] = "Gollum Smaug"
         res = self.client.put(
             f"{BASE_URL}/{new_acc['id']}", 
-            json=new_acc, 
+            json=new_acc,
             content_type="application/json"
         )
         self.assertEqual(res.status_code, status.HTTP_200_OK)
@@ -162,3 +162,9 @@ class TestAccountService(TestCase):
         # check update
         updated_acc = res.get_json()
         self.assertEqual(updated_acc["name"], "Gollum Smaug")
+
+    def test_delete_account(self):
+        """It should Delete an Account"""
+        account = self._create_accounts(1)[0]
+        response = self.client.delete(f"{BASE_URL}/{account.id}")
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
